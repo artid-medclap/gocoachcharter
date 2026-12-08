@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroSection } from "@/components/home/HeroSection";
 import { getHomePageJsonLd } from "@/lib/schema/home-page-json-ld";
-import { TrustedPartnersSection } from "@/components/home/TrustedPartnersSection";
+// import { TrustedPartnersSection } from "@/components/home/TrustedPartnersSection";
 import { FleetShowcaseSection } from "@/components/home/FleetShowcaseSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ServicesEstimateCtaSection } from "@/components/home/ServicesEstimateCtaSection";
-import { BookingStepsSection } from "@/components/home/BookingStepsSection";
+// import { BookingStepsSection } from "@/components/home/BookingStepsSection";
 import { AmenitiesSection } from "@/components/home/AmenitiesSection";
-import { FeaturedRoutesSection } from "@/components/home/FeaturedRoutesSection";
-import { GallerySection } from "@/components/home/GallerySection";
+// import { FeaturedRoutesSection } from "@/components/home/FeaturedRoutesSection";
+// import { GallerySection } from "@/components/home/GallerySection";
 import { CustomerReviewsSection } from "@/components/home/CustomerReviewsSection";
-import { FaqSection } from "@/components/home/FaqSection";
-import { CommitmentSection } from "@/components/home/CommitmentSection";
+// import { FaqSection } from "@/components/home/FaqSection";
+// import { CommitmentSection } from "@/components/home/CommitmentSection";
 import { WhyChooseCharterSection } from "@/components/home/WhyChooseCharterSection";
-import { SafetySection } from "@/components/home/SafetySection";
+// import { SafetySection } from "@/components/home/SafetySection";
 
 export const metadata: Metadata = {
   title: "Charter Bus Rentals for Groups Across Alberta",
@@ -30,7 +30,7 @@ export default function HomePage() {
     <main className="flex min-w-0 flex-col overflow-x-clip bg-white">
       <JsonLd data={homePageJsonLd} />
       <HeroSection />
-      <CommitmentSection />
+      {/* <CommitmentSection /> */}
       <ServicesSection />
       <ServicesEstimateCtaSection />
       <FleetShowcaseSection />

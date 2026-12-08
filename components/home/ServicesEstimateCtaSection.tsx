@@ -13,24 +13,24 @@ import { SectionHeading, SectionTitleAccent } from "../shared/SectionHeading";
 export function ServicesEstimateCtaSection() {
   return (
     <section
-      className="relative isolate w-full overflow-hidden bg-white"
+      className="relative isolate w-full overflow-hidden bg-white lg:aspect-[2/1]"
       aria-label="Get a charter bus rental estimate"
     >
       <Image
-        src={siteMedia.home.estimateRoadBus}
+        src={siteMedia.home.estimateCtaBackground}
         alt=""
         fill
         sizes="100vw"
-        className="hidden object-cover object-right-bottom lg:block"
+        className="hidden object-cover object-center lg:block"
         priority
       />
 
       <Image
-        src={siteMedia.home.estimateRoadBusMobile}
+        src={siteMedia.home.estimateCtaBackground}
         alt=""
         fill
         sizes="100vw"
-        className="object-cover object-bottom lg:hidden"
+        className="object-cover object-center lg:hidden"
       />
 
       <div
@@ -60,10 +60,10 @@ export function ServicesEstimateCtaSection() {
 
       <Container className="relative z-10 hidden h-full lg:block">
         <div className="relative min-h-[560px] lg:h-full lg:min-h-[600px]">
-          <div className="relative z-20 max-w-xl lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2">
+          <div className="relative z-20 max-w-xl lg:absolute lg:-left-6 lg:top-1/2 lg:max-w-[27%] lg:-translate-y-1/2">
             <Badge
               tone="neutral"
-              className="w-fit whitespace-nowrap border border-[#610018]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#610018] shadow-[0_4px_16px_rgba(97,0,24,0.06)]"
+              className="w-fit max-w-full whitespace-normal border border-[#610018]/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#610018] shadow-[0_4px_16px_rgba(97,0,24,0.06)]"
             >
               Please Share The Calculator Details
             </Badge>
@@ -84,7 +84,7 @@ export function ServicesEstimateCtaSection() {
               }
             />
 
-            <p className="mt-2 max-w-md text-xs leading-5 text-black sm:text-sm sm:leading-6 lg:text-base lg:leading-7">
+            <p className="mt-2 max-w-md text-xs leading-5 text-black sm:text-sm sm:leading-6 lg:max-w-[19rem] lg:text-base lg:leading-7">
               Enter your trip details to get an estimated charter bus rental cost based on your
               travel distance, trip duration, and number of buses.
             </p>

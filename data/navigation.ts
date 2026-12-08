@@ -33,7 +33,7 @@ export const mainNav: NavItem[] = [
       { label: "Fort Saskatchewan", href: homeSections.featuredRoutes },
     ],
   },
-  { label: "About Us", href: homeSections.commitment },
+  { label: "About Us", href: homeSections.services },
   { label: "Gallery", href: homeSections.services },
   { label: "Reviews", href: homeSections.reviews },
   { label: "Blog", href: homeSections.blog },

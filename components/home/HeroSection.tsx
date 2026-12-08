@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export const heroSection = homeSectionMeta.hero;
 
 const SLIDES = [
-   {
+  {
     src: siteMedia.home.heroCarousel.group,
     alt: "Group travelers gathered in front of a Go Coach Charters coach",
     position: "object-[center_58%]",
@@ -42,23 +42,67 @@ const SLIDES = [
     position: "object-center",
   },
   {
-    src: siteMedia.home.heroCarousel.fleetWide,
-    alt: "Go Coach Charters fleet wide view",
+    src: siteMedia.home.heroCarousel.seats,
+    alt: "Rows of blue seats inside a charter bus",
     position: "object-center",
   },
   {
-    src: siteMedia.home.heroCarousel.teamslot,
-    alt: "Go Coach Charters Prevost motorcoach parked in an open lot",
-    position: "object-center",
+    src: siteMedia.home.heroCarousel.groupPhoto,
+    alt: "Group of travelers standing in front of a Go Coach Charters bus",
+    position: "object-[center_58%]",
+  },
+  // {
+  //   src: siteMedia.home.heroCarousel.fleetWide,
+  //   alt: "Go Coach Charters fleet wide view",
+  //   position: "object-center",
+  // },
+] as const;
+
+const SUPPORTING_COPY = [
+  {
+    firstHalf: "Wherever Your Group Is Going in",
+    secondHalf: "Alberta, Start Here",
+  },
+  {
+    firstHalf: "One Bus. Your Whole Group.",
+    secondHalf: "One Less Thing to Plan",
+  },
+  {
+    firstHalf: "Every School Trip Starts With",
+    secondHalf: "A Good Ride",
+  },
+  {
+    firstHalf: "Get Your Team Together.",
+    secondHalf: "Without the Transportation Hassle",
+  },
+  {
+    firstHalf: "Small Group or Big Group?",
+    secondHalf: "We've Got Your Ride",
+  },
+  {
+    firstHalf:"The Journey Is Better When",
+    secondHalf:"Everyone Travels Together."
   }
 ] as const;
 
+const IMAGE_TRANSITION_MS = 300;
+const TYPE_INTERVAL_MS = 50;
+const COPY_HOLD_MS = 400;
 const ROTATE_MS = 2500;
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [displayedCopy, setDisplayedCopy] = useState({
+    supportIndex: -1,
+    firstHalf: "",
+    secondHalf: "",
+  });
+
+  const activeSupportIndex =
+    activeIndex === 0 ? -1 : (activeIndex - 1) % SUPPORTING_COPY.length;
+  const activeSupport = SUPPORTING_COPY[activeSupportIndex];
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -76,11 +120,66 @@ export function HeroSection() {
 
   useEffect(() => {
     if (reduceMotion || !isVisible) return;
-    const timer = window.setInterval(() => {
+    const copyDuration = activeSupport
+      ? IMAGE_TRANSITION_MS +
+        TYPE_INTERVAL_MS *
+          (activeSupport.firstHalf.length + activeSupport.secondHalf.length) +
+        COPY_HOLD_MS
+      : 0;
+    const rotateDelay = Math.max(ROTATE_MS, copyDuration);
+    const timer = window.setTimeout(() => {
       setActiveIndex((index) => (index + 1) % SLIDES.length);
-    }, ROTATE_MS);
-    return () => window.clearInterval(timer);
-  }, [isVisible, reduceMotion]);
+    }, rotateDelay);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, activeSupport, isVisible, reduceMotion]);
+
+  useEffect(() => {
+    if (!activeSupport || reduceMotion) return;
+
+    let firstTimer: number | undefined;
+    let secondTimer: number | undefined;
+    const imageDelayTimer = window.setTimeout(() => {
+      let firstIndex = 0;
+      firstTimer = window.setInterval(() => {
+        firstIndex += 1;
+        setDisplayedCopy({
+          supportIndex: activeSupportIndex,
+          firstHalf: activeSupport.firstHalf.slice(0, firstIndex),
+          secondHalf: "",
+        });
+
+        if (firstIndex >= activeSupport.firstHalf.length) {
+          if (firstTimer !== undefined) window.clearInterval(firstTimer);
+
+          let secondIndex = 0;
+          secondTimer = window.setInterval(() => {
+            secondIndex += 1;
+            setDisplayedCopy({
+              supportIndex: activeSupportIndex,
+              firstHalf: activeSupport.firstHalf,
+              secondHalf: activeSupport.secondHalf.slice(0, secondIndex),
+            });
+            if (secondIndex >= activeSupport.secondHalf.length) {
+              if (secondTimer !== undefined) {
+                window.clearInterval(secondTimer);
+              }
+            }
+          }, TYPE_INTERVAL_MS);
+        }
+      }, TYPE_INTERVAL_MS);
+    }, IMAGE_TRANSITION_MS);
+
+    return () => {
+      window.clearTimeout(imageDelayTimer);
+      if (firstTimer !== undefined) window.clearInterval(firstTimer);
+      if (secondTimer !== undefined) window.clearInterval(secondTimer);
+    };
+  }, [activeSupport, activeSupportIndex, reduceMotion]);
+
+  const activeHeadline =
+    activeIndex === 0
+      ? "Charter Bus Rental Across Alberta"
+      : `${activeSupport.firstHalf} ${activeSupport.secondHalf}`;
 
   return (
     <section
@@ -99,7 +198,7 @@ export function HeroSection() {
             loading={index === 0 ? "eager" : "lazy"}
             sizes="100vw"
             className={cn(
-              "object-cover transition-[opacity,transform] duration-1000 ease-out",
+              "object-cover transition-[opacity,transform] duration-300 ease-out",
               slide.position,
               index === activeIndex ? "opacity-100" : "opacity-0",
               "scale" in slide && slide.scale ? "scale-110" : null,
@@ -126,27 +225,71 @@ export function HeroSection() {
           "px-4 pt-24 pb-10 text-center sm:px-6 sm:py-16",
         )}
       >
-        <div className="flex w-full max-w-[22rem] flex-col items-center text-center sm:max-w-3xl">
+        <div className="flex w-full max-w-7xl flex-col items-center text-center">
           {/* <p className="max-w-[16rem] text-xs leading-5 font-medium tracking-[0.16em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] uppercase sm:max-w-none sm:text-base sm:leading-normal sm:tracking-[0.18em]">
             Travel With Go Coach Charters
           </p> */}
 
-          <h1
-            className={cn(
-              heroTitleClass,
-              "mt-3 text-center !text-[44px] !text-white !leading-[1.1] !tracking-normal ![text-wrap:balance] sm:mt-4 sm:!text-5xl md:!text-6xl lg:!text-7xl",
-            )}
-          >
-            Charter Bus Rentals
-            <span className="block whitespace-nowrap text-primary-200">
-              Across Alberta
-            </span>
-          </h1>
+          <div className="relative top-2 mt-4 grid w-full text-center sm:mt-4">
+            <h1
+              className={cn(
+                heroTitleClass,
+                "relative top-4 col-start-1 row-start-1 !text-[42px] !text-white !leading-[1.1] !tracking-normal ![text-wrap:balance] sm:!text-[44px] md:!text-[56px] lg:!text-[64px]",
+                activeIndex === 0 ? "opacity-100" : "opacity-0",
+              )}
+            >
+              Charter Bus Rental
+              <span className="block whitespace-nowrap text-primary-200">
+                Across Alberta
+              </span>
+            </h1>
+            {SUPPORTING_COPY.map(({ firstHalf, secondHalf }, index) => {
+              const isActive = activeSupportIndex === index;
+              const isDisplayedCopy =
+                isActive && displayedCopy.supportIndex === index;
+              const firstHalfText = !isActive
+                ? ""
+                : reduceMotion
+                  ? firstHalf
+                  : isDisplayedCopy
+                    ? displayedCopy.firstHalf
+                    : "";
+              const secondHalfText = !isActive
+                ? ""
+                : reduceMotion
+                  ? secondHalf
+                  : isDisplayedCopy
+                    ? displayedCopy.secondHalf
+                    : "";
+
+              return (
+                <p
+                  key={firstHalf}
+                  aria-hidden={!isActive}
+                  className={cn(
+                    heroTitleClass,
+                    "col-start-1 row-start-1 !text-white !leading-[1.1] !tracking-normal",
+                  )}
+                  style={{
+                    fontSize:
+                      "clamp(1rem, calc((100vw - 3rem) / 16), 4rem)",
+                  }}
+                >
+                  <span className="block whitespace-nowrap">
+                    {firstHalfText}
+                  </span>
+                  <span className="block whitespace-nowrap text-primary-200">
+                    {secondHalfText}
+                  </span>
+                </p>
+              );
+            })}
+          </div>
 
           <Link
             href={homeSections.getStarted}
             className={cn(
-              "group mt-8 inline-flex min-h-12 w-auto max-w-full items-center justify-center gap-2 rounded-full px-6 py-2.5 text-base font-bold",
+              "group relative top-4 mt-8 inline-flex min-h-12 w-auto max-w-full items-center justify-center gap-6 rounded-full px-6 py-2.5 text-base font-bold",
               "sm:mt-8 sm:min-h-12 sm:px-8 sm:text-base",
               "bg-primary-900 text-white shadow-sm transition-colors duration-200 sm:bg-white sm:text-[#610018]",
               "border border-transparent hover:border-white hover:bg-primary-800 hover:text-white sm:hover:bg-[#610018]",
@@ -184,7 +327,7 @@ export function HeroSection() {
       </div> */}
 
       <p className="sr-only" aria-live="polite">
-        {SLIDES[activeIndex].alt}
+        {activeHeadline}. {SLIDES[activeIndex].alt}
       </p>
     </section>
   );

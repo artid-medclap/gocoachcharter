@@ -50,7 +50,7 @@ export function Navbar({ isHome, isOverlay }: NavbarProps) {
         <Container className="flex h-16 items-center justify-between gap-4">
           <Logo inverted={isOverlayHeader} />
 
-          <nav className="hidden items-center gap-8 lg:flex text-md">
+          <nav  className="hidden items-center gap-8 lg:flex text-md">
           {mainNav.map((item) => {
             const active = pathname === item.href;
 

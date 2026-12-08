@@ -11,12 +11,19 @@ function subscribeToScroll(onStoreChange: () => void) {
 }
 
 function getIsScrolled() {
+  if (typeof window === "undefined") return false;
   if (window.matchMedia("(max-width: 1023px)").matches) {
     return window.scrollY > 0;
   }
 
-  const secondSection = document.getElementById("commitment");
-  return secondSection !== null && secondSection.getBoundingClientRect().top <= 64;
+  const secondSection =
+    document.getElementById("commitment") ||
+    document.getElementById("edmonton-community");
+  if (secondSection !== null) {
+    return secondSection.getBoundingClientRect().top <= 64;
+  }
+
+  return window.scrollY > 64;
 }
 
 function getServerScrollSnapshot() {
@@ -25,7 +32,7 @@ function getServerScrollSnapshot() {
 
 export function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isOverlayPage = pathname === "/" || pathname === "/edmonton";
   const isScrolled = useSyncExternalStore(
     subscribeToScroll,
     getIsScrolled,
@@ -33,8 +40,8 @@ export function Header() {
   );
 
   return (
-    <header className={cn("sticky top-0 z-50", isHome && "-mb-16")}>
-      <Navbar isHome={isHome} isOverlay={isHome && !isScrolled} />
+    <header className={cn("sticky top-0 z-50", isOverlayPage && "-mb-16")}>
+      <Navbar isHome={isOverlayPage} isOverlay={isOverlayPage && !isScrolled} />
     </header>
   );
 }

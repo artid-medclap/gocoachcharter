@@ -3,10 +3,10 @@ import { Container } from "@/components/shared/Container";
 import { HomeSection } from "@/components/shared/HomeSection";
 import {
   SectionHeading,
-  SectionTitleAccent,
 } from "@/components/shared/SectionHeading";
 import { fleet } from "@/data/fleet";
 import { homeSectionMeta } from "@/lib/home-sections";
+import { cn } from "@/lib/utils";
 
 export const fleetShowcaseSection = homeSectionMeta.fleet;
 
@@ -23,22 +23,29 @@ export function FleetShowcaseSection() {
         <SectionHeading
           align="center"
           wide
-          className="mx-auto capitalize"
-          title={
-            <>
-              Choose the Right Coach
-              <SectionTitleAccent>For Your Group</SectionTitleAccent>
-            </>
-          }
-          description="Find a comfortable ride for your group size, travel plans, and destination."
+          className="mx-auto"
+          title="Our Fleet"
         />
 
         <div
-          className="mx-auto mt-8 grid max-w-7xl min-w-0 gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:mt-16 lg:grid-cols-3"
+          className="mx-auto mt-2 grid max-w-7xl min-w-0 grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:mt-16 lg:grid-cols-6"
         >
-          {fleet.map((vehicle) => (
-            <FleetVehicleCard key={vehicle.id} vehicle={vehicle} />
-          ))}
+          {fleet.map((vehicle, index) => {
+            const centeredRowClass =
+              index === 3
+                ? "lg:col-start-2"
+                : index === 4
+                  ? "lg:col-start-4"
+                  : "";
+            return (
+              <div
+                key={vehicle.id}
+                className={cn("min-w-0 lg:col-span-2", centeredRowClass)}
+              >
+                <FleetVehicleCard vehicle={vehicle} />
+              </div>
+            );
+          })}
         </div>
       </Container>
     </HomeSection>

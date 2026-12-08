@@ -7,98 +7,130 @@ export type FleetAmenityId =
   | "wifi"
   | "outlets"
   | "recline"
-  | "usb";
+  | "usb"
+  | "cup-holder"
+  | "live-tracking"
+  | "legroom"
+  | "entertainment";
 
 export type FleetVehicle = {
   id: string;
   name: string;
+  passengers:string;
   image: string;
   imageAlt: string;
   gallery: { src: string; alt: string }[];
-  capacity: string;
-  description: string;
   amenities: FleetAmenityId[];
 };
 
-const largeCoachAmenities: FleetAmenityId[] = [
-  "climate",
-  "restroom",
-  "overhead",
-  "wifi",
-  "outlets",
-  "recline",
-];
-
 export const fleet: FleetVehicle[] = [
   {
-    id: "motor-coach",
-    name: "Large Coach",
+    id: "bus-414",
+    name: "Bus 414",
+    passengers:"56 Passengers",
     image: siteMedia.fleet.motorcoachMaroon,
-    imageAlt: "Go Coach large motorcoach parked and ready for group travel",
-    capacity: "52-56 passengers",
-    description:
-      "Spacious and comfortable transportation for large groups, with plenty of seating and luggage space.",
-    amenities: largeCoachAmenities,
+    imageAlt: "Go Coach Charters Bus 414",
+    amenities: ["climate", "restroom", "outlets", "cup-holder"],
     gallery: [
       {
         src: siteMedia.fleet.seatsAisle,
-        alt: "Reclining seats in the large coach cabin",
+        alt: "Passenger seating inside Bus 414",
       },
       {
         src: siteMedia.fleet.restroom,
-        alt: "Onboard restroom on the large coach",
+        alt: "Onboard restroom in Bus 414",
       },
       {
         src: siteMedia.fleet.coachEntry,
-        alt: "Large coach driver area and passenger entry",
+        alt: "Passenger entrance of Bus 414",
       },
     ],
   },
   {
-    id: "mini-coach",
-    name: "Full-Size Coach",
-    image: siteMedia.fleet.motorCoach,
-    imageAlt: "Go Coach full-size charter coach",
-    capacity: "36-56 passengers",
-    description:
-      "A comfortable choice for medium to large groups, with ample space for passengers and luggage.",
-    amenities: largeCoachAmenities,
+    id: "bus-354",
+    name: "Bus 354",
+    passengers:"36-56 Passengers",
+    image: siteMedia.coaches.bus01,
+    imageAlt: "Go Coach Charters coach Bus 354",
+    amenities: ["overhead", "wifi", "recline", "live-tracking"],
     gallery: [
       {
+        src: siteMedia.coaches.bus02,
+        alt: "Alternate exterior view of Bus 354",
+      },
+      {
         src: siteMedia.fleet.seatsAisleAlt,
-        alt: "Full-size coach passenger seating",
+        alt: "Reclining passenger seats in Bus 354",
       },
       {
         src: siteMedia.fleet.seatsCupHolder,
-        alt: "Reclining seats with cup holders",
-      },
-      {
-        src: siteMedia.fleet.restroomAlt,
-        alt: "Onboard restroom on the full-size coach",
+        alt: "Passenger seats with cup holders in Bus 354",
       },
     ],
   },
   {
-    id: "ford-transit",
-    name: "Mini Bus",
+    id: "bus-252",
+    name: "Bus 252",
+    passengers:"56 Passengers",
+    image: siteMedia.coaches.bus03,
+    imageAlt: "Go Coach Charters coach Bus 252",
+    amenities: ["legroom", "overhead", "restroom", "entertainment"],
+    gallery: [
+      {
+        src: siteMedia.coaches.bus04,
+        alt: "Alternate exterior view of Bus 252",
+      },
+      {
+        src: siteMedia.fleet.seatsAisle,
+        alt: "Spacious passenger seating in Bus 252",
+      },
+      {
+        src: siteMedia.fleet.restroomAlt,
+        alt: "Onboard restroom in Bus 252",
+      },
+    ],
+  },
+  {
+    id: "bus-505",
+    name: "Bus 505",
+    passengers:"56 Passengers",
+    image: siteMedia.coaches.bus05,
+    imageAlt: "Go Coach Charters coach Bus 505",
+    amenities: ["climate", "restroom", "outlets", "wifi"],
+    gallery: [
+      {
+        src: siteMedia.coaches.bus06,
+        alt: "Alternate exterior view of Bus 505",
+      },
+      {
+        src: siteMedia.fleet.seatsAisleAlt,
+        alt: "Passenger seating inside Bus 505",
+      },
+      {
+        src: siteMedia.coaches.bus07,
+        alt: "Onboard restroom in Bus 505",
+      },
+    ],
+  },
+  {
+    id: "minibus",
+    name: "Minibus",
+    passengers:"Up to 20 Passengers",
     image: siteMedia.fleet.fordTransit,
-    imageAlt: "Go Coach mini bus photographed outdoors",
-    capacity: "Up to 20 passengers",
-    description:
-      "A convenient choice for smaller groups, ideal for local trips, events, and short group outings.",
-    amenities: ["climate", "usb", "overhead", "recline"],
+    imageAlt: "Go Coach Charters minibus",
+    amenities: ["climate", "usb", "recline", "overhead"],
     gallery: [
       {
         src: siteMedia.fleet.seatsClose,
-        alt: "Mini bus reclining leather seats",
+        alt: "Reclining seats inside the minibus",
       },
       {
         src: siteMedia.fleet.miniCabin,
-        alt: "Mini bus cabin seating",
+        alt: "Minibus passenger cabin",
       },
       {
         src: siteMedia.fleet.miniDoor,
-        alt: "Go Coach driver beside the mini bus",
+        alt: "Minibus passenger entrance",
       },
     ],
   },

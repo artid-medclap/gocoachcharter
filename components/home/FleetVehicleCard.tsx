@@ -1,19 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   Armchair,
+  CupSoda,
   Luggage,
+  MapPin,
+  MonitorPlay,
+  MoveHorizontal,
   Snowflake,
   Toilet,
   Usb,
-  Users,
   Wifi,
   Zap,
   type LucideIcon,
+  User,
+  Users,
 } from "lucide-react";
 
 import type { FleetAmenityId, FleetVehicle } from "@/data/fleet";
@@ -26,8 +31,12 @@ const AMENITY_META: Record<FleetAmenityId, { icon: LucideIcon; label: string }> 
   overhead: { icon: Luggage, label: "Overhead Storage" },
   wifi: { icon: Wifi, label: "Wi-Fi" },
   outlets: { icon: Zap, label: "110 Power Outlets" },
-  recline: { icon: Armchair, label: " Plush Reclining Seats" },
+  recline: { icon: Armchair, label: "Plush Reclining Seats" },
   usb: { icon: Usb, label: "USB Port" },
+  "cup-holder": { icon: CupSoda, label: "Cup Holder" },
+  "live-tracking": { icon: MapPin, label: "Live Tracking with ETA" },
+  legroom: { icon: MoveHorizontal, label: "Ample Legroom" },
+  entertainment: { icon: MonitorPlay, label: "Multi-screen entertainment system" },
 };
 
 type FleetVehicleCardProps = {
@@ -40,28 +49,12 @@ export function FleetVehicleCard({ vehicle }: FleetVehicleCardProps) {
     ...vehicle.gallery,
   ];
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused || slides.length < 2) return;
-
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (media.matches) return;
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((index) => (index + 1) % slides.length);
-    }, 2200);
-
-    return () => window.clearInterval(timer);
-  }, [paused, slides.length, activeIndex]);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-primary-100 bg-white shadow-[0_12px_36px_rgba(53,0,20,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-[0_22px_50px_rgba(53,0,20,0.12)]">
-      <div className="p-3 pb-0 sm:p-4 sm:pb-0">
+      <div className="p-3 pb-0 sm:p-3 sm:pb-0">
         <div
-          className="relative aspect-[4/3] overflow-hidden rounded-xl bg-primary-50"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          className="relative aspect-[3/2] overflow-hidden rounded-xl bg-primary-50"
         >
           <div
             className="flex h-full transition-transform duration-500 ease-out motion-reduce:transition-none"
@@ -81,7 +74,7 @@ export function FleetVehicleCard({ vehicle }: FleetVehicleCardProps) {
           </div>
         </div>
 
-        <div className="mt-2.5 grid h-12 grid-cols-4 gap-2 sm:h-14">
+        <div className="mt-2 grid h-11 grid-cols-4 gap-2 sm:h-12">
           {slides.map((slide, index) => {
             const isActive = index === activeIndex;
             return (
@@ -120,27 +113,34 @@ export function FleetVehicleCard({ vehicle }: FleetVehicleCardProps) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pb-5 pt-5 sm:px-6 sm:pt-6">
-        <div className="min-h-[4.25rem] text-center">
-          <h3 className={sectionCardTitleClass}>{vehicle.name}</h3>
-          <div className="mt-2 inline-flex items-center justify-center gap-2 text-sm font-medium text-primary-800">
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-3 sm:px-4 sm:pb-3 sm:pt-3">
+        <div className="min-h-[3rem] text-center">
+          <h3 className={` !text-primary-800 ${sectionCardTitleClass}`}>{vehicle.name}</h3>
+        
+        <div className="mt-2 inline-flex items-center justify-center gap-2 text-xs font-medium text-primary-800">
             <Users className="h-4 w-4" aria-hidden />
-            {vehicle.capacity}
+            {vehicle.passengers}
           </div>
         </div>
 
-        <p className=" flex  justify-center mt-5 text-sm font-semibold text-primary-950">Amenities</p>
-        <ul className="mt-3 grid min-h-[5.5rem] flex-1 grid-cols-2 content-start gap-x-3 gap-y-2.5">
+        <p className="mt-5 text-center text-sm font-bold uppercase tracking-[0.12em] text-primary-800">
+          Onboard Amenities
+        </p>
+        <ul className="mt-4 grid min-h-[3.5rem] grid-cols-2 content-start gap-x-3 gap-y-2">
           {vehicle.amenities.map((id) => {
             const amenity = AMENITY_META[id];
             const Icon = amenity.icon;
             return (
               <li
                 key={id}
-                className="flex items-center gap-2 text-[0.8125rem] leading-snug text-primary-950/85"
+                className="flex min-w-0 items-center gap-2 text-[0.8125rem] leading-snug text-primary-950/85"
               >
-                <Icon className="h-4 w-4 shrink-0 text-primary-800" aria-hidden />
-                {amenity.label}
+                <Icon
+                  className="h-4 w-4 shrink-0 text-primary-900"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
+                <span>{amenity.label}</span>
               </li>
             );
           })}
@@ -148,7 +148,7 @@ export function FleetVehicleCard({ vehicle }: FleetVehicleCardProps) {
 
         <Link
           href="/booking"
-          className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#141414] px-6 text-sm font-bold text-white transition-colors hover:bg-primary-900"
+          className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#141414] px-6 text-sm font-bold text-white transition-colors hover:bg-primary-900"
         >
           Book Now
           <ArrowRight className="h-4 w-4" aria-hidden />
