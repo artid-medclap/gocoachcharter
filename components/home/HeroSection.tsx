@@ -85,7 +85,7 @@ const SUPPORTING_COPY = [
   },
   {
     firstHalf:"The Journey Is Better When",
-    secondHalf:"Everyone Travels Together."
+    secondHalf:"Everyone Travels Together"
   }
 ] as const;
 
