@@ -37,7 +37,7 @@ export function ServicesEstimateCtaSection() {
       <Image
         src={siteMedia.home.estimateCtaBackground}
         alt=""
-        
+
         fill
         sizes="100vw"
         className="hidden object-contain object-top lg:block"
@@ -86,10 +86,10 @@ export function ServicesEstimateCtaSection() {
               href={homeSections.getStarted}
               className={cn(
                 "group mt-8 inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 rounded-full sm:mt-9",
-                "bg-[#610018] px-6 py-3.5 text-sm font-bold text-white",
+                "bg-[#610018] px-6 py-3 text-sm font-bold text-white sm:px-8",
                 "border border-transparent shadow-md",
                 "transition-colors duration-200 hover:bg-[#7a011f] hover:text-white",
-                "lg:mt-7 lg:w-auto lg:max-w-none lg:px-5 lg:py-2.5 lg:text-xs",
+                "lg:mt-7 lg:w-auto lg:max-w-none",
                 "lg:hover:border-[#610018] lg:hover:bg-white lg:hover:text-[#610018]",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:focus-visible:outline-[#610018]",
               )}

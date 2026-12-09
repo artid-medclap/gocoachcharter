@@ -60,7 +60,7 @@ export const siteMedia = {
   },
   fleet: {
     /** Full-width hero on `/fleet` */
-    pageHero: "/media/fleet/fleet-page-hero.jpg",
+    pageHero: "/Hero/fleet_group_hero.webp",
     motorcoachMaroon: "/media/fleet/motorcoach-maroon.webp",
     motorCoach: "/media/fleet/full_size_coach.webp",
     miniCoach: "/media/fleet/mini-coach.webp",
