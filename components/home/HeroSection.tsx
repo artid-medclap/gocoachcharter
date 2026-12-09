@@ -6,10 +6,6 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Container } from "@/components/shared/Container";
-import {
-  homeHeroOverlayClassName,
-  homeHeroOverlayVignetteClassName,
-} from "@/lib/hero-overlay";
 import { homeSections } from "@/data/navigation";
 import { homeSectionMeta } from "@/lib/home-sections";
 import { siteMedia } from "@/lib/site-media";
@@ -101,19 +97,32 @@ export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(false);
   const [displayedCopy, setDisplayedCopy] = useState({
     supportIndex: -1,
     firstHalf: "",
     secondHalf: "",
   });
 
+  const presentationIndex = isDesktop ? 0 : activeIndex;
   const activeSupportIndex =
-    activeIndex === 0 ? -1 : (activeIndex - 1) % SUPPORTING_COPY.length;
+    presentationIndex === 0
+      ? -1
+      : (presentationIndex - 1) % SUPPORTING_COPY.length;
   const activeSupport = SUPPORTING_COPY[activeSupportIndex];
+  const showVideo = isDesktop && !reduceMotion;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setReduceMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(media.matches);
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
@@ -126,7 +135,7 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
-    if (reduceMotion || !isVisible) return;
+    if (reduceMotion || !isVisible || isDesktop) return;
     const copyDuration = activeSupport
       ? IMAGE_TRANSITION_MS +
         TYPE_INTERVAL_MS *
@@ -138,10 +147,10 @@ export function HeroSection() {
       setActiveIndex((index) => (index + 1) % SLIDES.length);
     }, rotateDelay);
     return () => window.clearTimeout(timer);
-  }, [activeIndex, activeSupport, isVisible, reduceMotion]);
+  }, [activeIndex, activeSupport, isDesktop, isVisible, reduceMotion]);
 
   useEffect(() => {
-    if (!activeSupport || reduceMotion) return;
+    if (!activeSupport || reduceMotion || isDesktop) return;
 
     let firstTimer: number | undefined;
     let secondTimer: number | undefined;
@@ -181,10 +190,10 @@ export function HeroSection() {
       if (firstTimer !== undefined) window.clearInterval(firstTimer);
       if (secondTimer !== undefined) window.clearInterval(secondTimer);
     };
-  }, [activeSupport, activeSupportIndex, reduceMotion]);
+  }, [activeSupport, activeSupportIndex, isDesktop, reduceMotion]);
 
   const activeHeadline =
-    activeIndex === 0
+    presentationIndex === 0
       ? "Charter Bus Rental Across Alberta"
       : `${activeSupport.firstHalf} ${activeSupport.secondHalf}`;
 
@@ -195,21 +204,34 @@ export function HeroSection() {
       className="home-hero relative isolate flex min-h-[100svh] overflow-hidden bg-[#1a0008]"
     >
       <div className="absolute inset-0" aria-hidden>
-        {SLIDES.map((slide, index) => (
+        {showVideo ? (
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            src={siteMedia.home.heroVideo}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          />
+        ) : SLIDES.map((slide, index) => (
           <Image
             key={slide.alt}
             src={slide.src}
             alt=""
             fill
-            priority={index === 0}
+            priority={index === 0 && !isDesktop}
             loading={index === 0 ? "eager" : "lazy"}
             sizes="100vw"
             className={cn(
               "object-cover transition-[opacity,transform] duration-300 ease-out",
               slide.position,
-              index === activeIndex ? "opacity-100" : "opacity-0",
+              index === presentationIndex ? "opacity-100" : "opacity-0",
               "scale" in slide && slide.scale ? "scale-110" : null,
-              !reduceMotion && index === activeIndex && !("scale" in slide && slide.scale)
+              !reduceMotion &&
+                index === presentationIndex &&
+                !("scale" in slide && slide.scale)
                 ? "scale-105"
                 : null,
             )}
@@ -217,8 +239,10 @@ export function HeroSection() {
         ))}
       </div>
 
-      <div className={homeHeroOverlayClassName} aria-hidden />
-      <div className={homeHeroOverlayVignetteClassName} aria-hidden />
+      <div
+        className="absolute inset-0 bg-black/40"
+        aria-hidden
+      />
 
       <Container
         className={cn(
@@ -236,7 +260,7 @@ export function HeroSection() {
               className={cn(
                 heroTitleClass,
                 "relative top-2 col-start-1 row-start-1 !text-[2.75rem] !text-white !leading-[1.12] !tracking-normal ![text-wrap:balance] min-[380px]:!text-[3rem] sm:top-4 sm:!text-[3rem] sm:!leading-[1.1] md:!text-[3.5rem] lg:!text-[4rem]",
-                activeIndex === 0 ? "opacity-100" : "opacity-0",
+                presentationIndex === 0 ? "opacity-100" : "opacity-0",
               )}
             >
               Charter Bus Rental
@@ -319,17 +343,17 @@ export function HeroSection() {
             type="button"
             onClick={() => setActiveIndex(index)}
             aria-label={`Show image ${index + 1}: ${slide.alt}`}
-            aria-current={index === activeIndex ? "true" : undefined}
+            aria-current={index === presentationIndex ? "true" : undefined}
             className={cn(
               "h-2 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
-              index === activeIndex ? "w-6 bg-white" : "w-2 bg-white/60 hover:bg-white/90",
+              index === presentationIndex ? "w-6 bg-white" : "w-2 bg-white/60 hover:bg-white/90",
             )}
           />
         ))}
       </div> */}
 
       <p className="sr-only" aria-live="polite">
-        {activeHeadline}. {SLIDES[activeIndex].alt}
+        {activeHeadline}. {SLIDES[presentationIndex].alt}
       </p>
     </section>
   );

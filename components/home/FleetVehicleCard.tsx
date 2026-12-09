@@ -36,7 +36,7 @@ const AMENITY_META: Record<FleetAmenityId, { icon: LucideIcon; label: string }> 
   "cup-holder": { icon: CupSoda, label: "Cup Holder" },
   "live-tracking": { icon: MapPin, label: "Live Tracking with ETA" },
   legroom: { icon: MoveHorizontal, label: "Ample Legroom" },
-  entertainment: { icon: MonitorPlay, label: "Multi-screen entertainment system" },
+  entertainment: { icon: MonitorPlay, label: "Multiple Screens" },
 };
 
 type FleetVehicleCardProps = {

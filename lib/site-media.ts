@@ -10,6 +10,7 @@ export const siteMedia = {
   },
   home: {
     heroGoCoachBuses: "/media/home/go-coach-buses-webp.webp",
+    heroVideo: "/media/videos/Website_1.mp4",
     /** Homepage hero: Go Coach Prevost on open pavement */
     heroPrevostLot: "/media/home/hero-bus.webp",
     heroPrevostLotMobile: "/media/home/hero-bus-mobile.webp",
@@ -60,7 +61,7 @@ export const siteMedia = {
   },
   fleet: {
     /** Full-width hero on `/fleet` */
-    pageHero: "/media/fleet/fleet-page-hero.jpg",
+    pageHero: "/Hero/fleet_group_hero.webp",
     motorcoachMaroon: "/media/fleet/motorcoach-maroon.webp",
     motorCoach: "/media/fleet/full_size_coach.webp",
     miniCoach: "/media/fleet/mini-coach.webp",
