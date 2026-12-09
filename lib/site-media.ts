@@ -35,7 +35,7 @@ export const siteMedia = {
     /** Blog index hero: Go Coach Prevost (use distinct filename to avoid stale CDN/browser cache) */
     blogHero: "/media/home/blog-hero-coach.webp",
     estimateShuttle: "/media/home/estimate-shuttle.webp",
-    estimateCtaBackground: "/Hero/Go Coach Charters in Alberta (1).png",
+    estimateCtaBackground: "/Hero/Service_cta_section.webp",
     estimateRoadBus: "/media/home/Glossy Black Ford Shuttle on Open Road 1.webp",
     estimateRoadBusMobile: "/media/home/Black Shuttle Bus on White Roadscape 1.webp",
   },
