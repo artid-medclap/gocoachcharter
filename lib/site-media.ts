@@ -10,7 +10,6 @@ export const siteMedia = {
   },
   home: {
     heroGoCoachBuses: "/media/home/go-coach-buses-webp.webp",
-    heroVideo: "/media/videos/Website_1.mp4",
     /** Homepage hero: Go Coach Prevost on open pavement */
     heroPrevostLot: "/media/home/hero-bus.webp",
     heroPrevostLotMobile: "/media/home/hero-bus-mobile.webp",
