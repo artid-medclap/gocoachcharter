@@ -37,7 +37,7 @@ export function ServicesEstimateCtaSection() {
       <Image
         src={siteMedia.home.estimateCtaBackground}
         alt=""
-
+        
         fill
         sizes="100vw"
         className="hidden object-contain object-top lg:block"
