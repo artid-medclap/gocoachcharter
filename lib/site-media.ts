@@ -35,7 +35,9 @@ export const siteMedia = {
     /** Blog index hero: Go Coach Prevost (use distinct filename to avoid stale CDN/browser cache) */
     blogHero: "/media/home/blog-hero-coach.webp",
     estimateShuttle: "/media/home/estimate-shuttle.webp",
-    estimateCtaBackground: "/Hero/Service_cta_section.webp",
+    estimateCtaBackground: "/Hero/estimate_cta.webp",
+    /** Mobile full-bleed shuttle for services estimate CTA */
+    estimateCtaBackgroundMobile: "/media/home/estimate-cta-shuttle-road.png",
     estimateRoadBus: "/media/home/Glossy Black Ford Shuttle on Open Road 1.webp",
     estimateRoadBusMobile: "/media/home/Black Shuttle Bus on White Roadscape 1.webp",
   },
@@ -57,6 +59,8 @@ export const siteMedia = {
     bus07: "/media/coaches/bus-505-restroom.webp",
   },
   fleet: {
+    /** Full-width hero on `/fleet` */
+    pageHero: "/media/fleet/fleet-page-hero.jpg",
     motorcoachMaroon: "/media/fleet/motorcoach-maroon.webp",
     motorCoach: "/media/fleet/full_size_coach.webp",
     miniCoach: "/media/fleet/mini-coach.webp",

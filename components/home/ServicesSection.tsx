@@ -70,7 +70,7 @@ export function ServicesSection() {
       id={servicesSection.id}
       sectionName={servicesSection.name}
       tone="blush"
-      className="overflow-hidden bg-surface-blush"
+      className="overflow-hidden bg-white"
     >
       <Container className="relative">
         <SectionHeading

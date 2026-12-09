@@ -3,7 +3,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroSection } from "@/components/home/HeroSection";
 import { getHomePageJsonLd } from "@/lib/schema/home-page-json-ld";
 // import { TrustedPartnersSection } from "@/components/home/TrustedPartnersSection";
-import { FleetShowcaseSection } from "@/components/home/FleetShowcaseSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ServicesEstimateCtaSection } from "@/components/home/ServicesEstimateCtaSection";
 // import { BookingStepsSection } from "@/components/home/BookingStepsSection";
@@ -32,10 +31,9 @@ export default function HomePage() {
       <HeroSection />
       {/* <CommitmentSection /> */}
       <ServicesSection />
-      <ServicesEstimateCtaSection />
-      <FleetShowcaseSection />
       <AmenitiesSection />
       <CustomerReviewsSection />
+      <ServicesEstimateCtaSection />
     </main>
   );
 }

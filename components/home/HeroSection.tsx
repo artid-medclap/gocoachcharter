@@ -6,6 +6,10 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Container } from "@/components/shared/Container";
+import {
+  homeHeroOverlayClassName,
+  homeHeroOverlayVignetteClassName,
+} from "@/lib/hero-overlay";
 import { homeSections } from "@/data/navigation";
 import { homeSectionMeta } from "@/lib/home-sections";
 import { siteMedia } from "@/lib/site-media";
@@ -85,10 +89,13 @@ const SUPPORTING_COPY = [
   }
 ] as const;
 
-const IMAGE_TRANSITION_MS = 300;
-const TYPE_INTERVAL_MS = 50;
-const COPY_HOLD_MS = 400;
-const ROTATE_MS = 2500;
+const IMAGE_TRANSITION_MS = 450;
+/** Per-character typewriter step (higher = slower). */
+const TYPE_INTERVAL_MS = 72;
+/** Pause after the full line finishes typing, before the next slide. */
+const COPY_HOLD_MS = 1100;
+/** Minimum time on the default headline (no typewriter) and floor for each slide. */
+const ROTATE_MS = 4200;
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -210,14 +217,8 @@ export function HeroSection() {
         ))}
       </div>
 
-      <div
-        className="absolute inset-0 bg-gradient-to-b from-black/60 via-[#1a0008]/55 to-black/75"
-        aria-hidden
-      />
-      <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.28)_70%)]"
-        aria-hidden
-      />
+      <div className={homeHeroOverlayClassName} aria-hidden />
+      <div className={homeHeroOverlayVignetteClassName} aria-hidden />
 
       <Container
         className={cn(
@@ -230,11 +231,11 @@ export function HeroSection() {
             Travel With Go Coach Charters
           </p> */}
 
-          <div className="relative top-2 mt-4 grid w-full text-center sm:mt-4">
+          <div className="relative mt-2 grid w-full max-sm:min-h-[5.75rem] min-[380px]:max-sm:min-h-[6.25rem] text-center sm:mt-4 sm:min-h-0">
             <h1
               className={cn(
                 heroTitleClass,
-                "relative top-4 col-start-1 row-start-1 !text-[42px] !text-white !leading-[1.1] !tracking-normal ![text-wrap:balance] sm:!text-[44px] md:!text-[56px] lg:!text-[64px]",
+                "relative top-2 col-start-1 row-start-1 !text-[2.75rem] !text-white !leading-[1.12] !tracking-normal ![text-wrap:balance] min-[380px]:!text-[3rem] sm:top-4 sm:!text-[3rem] sm:!leading-[1.1] md:!text-[3.5rem] lg:!text-[4rem]",
                 activeIndex === 0 ? "opacity-100" : "opacity-0",
               )}
             >
@@ -268,17 +269,18 @@ export function HeroSection() {
                   aria-hidden={!isActive}
                   className={cn(
                     heroTitleClass,
-                    "col-start-1 row-start-1 !text-white !leading-[1.1] !tracking-normal",
+                    "relative top-2 col-start-1 row-start-1 mx-auto w-full max-w-[min(100%,26rem)] px-2 sm:top-4",
+                    "!text-[2.5rem] !text-white !leading-[1.1] !tracking-[-0.02em]",
+                    "min-[380px]:!text-[2.625rem] min-[380px]:leading-[1.08]",
+                    "sm:max-w-4xl sm:px-0 sm:!text-[2.75rem] sm:leading-[1.1]",
+                    "md:!text-[3.5rem] lg:!text-[4rem]",
+                    isActive ? "opacity-100" : "opacity-0",
                   )}
-                  style={{
-                    fontSize:
-                      "clamp(1rem, calc((100vw - 3rem) / 16), 4rem)",
-                  }}
                 >
-                  <span className="block whitespace-nowrap">
+                  <span className="block line-clamp-1 text-pretty sm:line-clamp-none sm:whitespace-nowrap">
                     {firstHalfText}
                   </span>
-                  <span className="block whitespace-nowrap text-primary-200">
+                  <span className="block line-clamp-1 text-pretty text-primary-200 sm:line-clamp-none sm:whitespace-nowrap">
                     {secondHalfText}
                   </span>
                 </p>
@@ -289,8 +291,8 @@ export function HeroSection() {
           <Link
             href={homeSections.getStarted}
             className={cn(
-              "group relative top-4 mt-8 inline-flex min-h-12 w-auto max-w-full items-center justify-center gap-6 rounded-full px-6 py-2.5 text-base font-bold",
-              "sm:mt-8 sm:min-h-12 sm:px-8 sm:text-base",
+              "group relative top-2 mt-8 inline-flex min-h-12 w-auto max-w-full items-center justify-center gap-6 rounded-full px-6 py-2.5 text-base font-bold",
+              "sm:top-4 sm:mt-8 sm:min-h-12 sm:px-8 sm:text-base",
               "bg-primary-900 text-white shadow-sm transition-colors duration-200 sm:bg-white sm:text-[#610018]",
               "border border-transparent hover:border-white hover:bg-primary-800 hover:text-white sm:hover:bg-[#610018]",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",

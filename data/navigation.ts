@@ -13,6 +13,7 @@ export const homeSections = {
   getStarted: "/#get-started",
   faq: "/#faq",
   gallery: "/gallery",
+  fleet: "/fleet",
   contact: "/contact",
   destinations: "/destinations",
   blog: "/blog",
@@ -33,8 +34,9 @@ export const mainNav: NavItem[] = [
       { label: "Fort Saskatchewan", href: homeSections.featuredRoutes },
     ],
   },
-  { label: "About Us", href: homeSections.services },
-  { label: "Gallery", href: homeSections.services },
+  { label: "Fleet", href: homeSections.fleet },
+  { label: "About Us", href: homeSections.aboutUs },
+  { label: "Gallery", href: homeSections.gallery },
   { label: "Reviews", href: homeSections.reviews },
   { label: "Blog", href: homeSections.blog },
   { label: "FAQ", href: homeSections.amenities },
@@ -52,7 +54,7 @@ export const footerExplore: NavItem[] = [
 
 export const footerCompany: NavItem[] = [
   { label: "About us", href: homeSections.commitment },
-  { label: "Our fleet & coaches", href: homeSections.whyGoCoach },
+  { label: "Our fleet & coaches", href: homeSections.fleet },
   { label: "Group services", href: homeSections.services },
   { label: "Charter routes", href: homeSections.featuredRoutes },
   { label: "Get a quote", href: homeSections.getStarted },
