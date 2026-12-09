@@ -35,7 +35,7 @@ export const siteMedia = {
     /** Blog index hero: Go Coach Prevost (use distinct filename to avoid stale CDN/browser cache) */
     blogHero: "/media/home/blog-hero-coach.webp",
     estimateShuttle: "/media/home/estimate-shuttle.webp",
-    estimateCtaBackground: "/media/gallery/Go Coach Buses on Alberta Map.webp",
+    estimateCtaBackground: "/Hero/Go Coach Charters in Alberta (1).png",
     estimateRoadBus: "/media/home/Glossy Black Ford Shuttle on Open Road 1.webp",
     estimateRoadBusMobile: "/media/home/Black Shuttle Bus on White Roadscape 1.webp",
   },
@@ -63,7 +63,7 @@ export const siteMedia = {
     fordTransit: "/gallery/IMG_6019.webp",
     interiorSeats: "/media/gallery/image (4).webp",
     seatOutlet: "/media/fleet/coach-seat-outlet.webp",
-    coachEntry: "/gallery/Comfortable-Charter-Bus-Interior.webp",
+    coachEntry: "/media/coaches/Drivers-cabin-of-a-Go-Coach-Charters-bus-showing-ergonomic-and-comfortable-seating-perfect-for-a-safe-driving-experience-400x284.webp",
     seatsAisle: "/gallery/IMG_5841.webp",
     seatsAisleAlt: "/gallery/IMG_5718-HDR.webp",
     seatsClose: "/gallery/IMG_5964-HDR.webp",
