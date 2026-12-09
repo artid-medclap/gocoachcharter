@@ -13,7 +13,7 @@ import { bodyTextClass } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
 const RIDES_INTRO =
-  "Planning transportation for 15 people or more than 50? Go Coach Charters offers different bus options to match your group size and travel requirements. Choose from our mini buses and full-size motorcoaches, with comfortable seating and useful onboard amenities. Whether it's a school trip, corporate event, wedding, or sports tournament, we have options to help get your group there together.";
+  "Planning transportation for 15 people or more than 50? Go Coach Charters offers different bus options to match your group size and travel requirements. Choose from our mini bus and full-size motorcoaches, with comfortable seating and useful onboard amenities. Whether it's a school trip, corporate event, wedding, or sports tournament, we have options to help get your group there together.";
 
 export function FleetPageExperience() {
   return (
